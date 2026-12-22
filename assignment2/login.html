@@ -1,1 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    
+  <div class="auth-card">
+    <div class="text-center">
+      <h2 class="auth-title">Welcome Back!</h2>
+      <p class="auth-subtitle login-subtitle">Login to your account</p>
+    </div>
 
+    <form>
+      <div class="mb-3">
+        <label for="loginEmail" class="form-label">Email Address</label>
+        <input type="email" class="form-control" id="loginEmail" 
+        placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="loginPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit"class="btn btn-primary-custom w-100" align>Login</button>
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="register.html">Register</a>
+    </div>
+  </div>
+
+</body>
+</html>
