@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Counter Application</h1>
+
+        <div id="counter">0</div>
+
+        <div class="button">
+
+            <button class="decrement" onclick="decrement()">
+                − Decrement
+            </button>
+
+            <button class="increment" onclick="increment()">
+                + Increment
+            </button>
+
+            <button class="reset" onclick="reset()">
+                ↻ Reset
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="examples">
+
+        <div class="example-card">
+            <h2 class="positive" id="positiveValue">0</h2>
+            <p>(Positive Value)</p>
+        </div>
+
+        <div class="example-card">
+            <h2 class="negative" id="negativeValue">0</h2>
+            <p>(Negative Value)</p>
+        </div>
+
+        <div class="example-card">
+            <h2 class="zero" id="zeroValue">0</h2>
+            <p>(Zero Value)</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
