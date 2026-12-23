@@ -4,7 +4,7 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-// Connect Node.js with MySQL database
+
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT || 3306,
@@ -15,7 +15,7 @@ const db = mysql.createPool({
     connectionLimit: 10
 });
 
-// 1. Get all modules
+
 async function getAllModules() {
     const [rows] = await db.execute(
         "SELECT * FROM modules"
@@ -24,7 +24,7 @@ async function getAllModules() {
     return rows;
 }
 
-// 2. Get module by ID
+
 async function getModuleById(moduleId) {
     const [rows] = await db.execute(
         "SELECT * FROM modules WHERE module_id = ?",
@@ -34,7 +34,7 @@ async function getModuleById(moduleId) {
     return rows[0] || null;
 }
 
-// 3. Get modules by course ID
+
 async function getModulesByCourse(courseId) {
     const [rows] = await db.execute(
         "SELECT * FROM modules WHERE course_id = ?",
@@ -44,7 +44,7 @@ async function getModulesByCourse(courseId) {
     return rows;
 }
 
-// 4. Create a new module
+
 async function createModule(
     courseId, moduleName, description, plannedHours
 ) {
@@ -62,7 +62,7 @@ async function createModule(
     return result.insertId;
 }
 
-// 5. Update module details
+
 async function updateModule(
     moduleId, moduleName, description, plannedHours
 ) {
@@ -82,7 +82,7 @@ async function updateModule(
     return result.affectedRows;
 }
 
-// 6. Update module status
+
 async function updateModuleStatus(moduleId, status) {
     const [result] = await db.execute(
         "UPDATE modules SET status = ? WHERE module_id = ?",
@@ -92,7 +92,7 @@ async function updateModuleStatus(moduleId, status) {
     return result.affectedRows;
 }
 
-// 7. Delete module
+
 async function deleteModule(moduleId) {
     const [result] = await db.execute(
         "DELETE FROM modules WHERE module_id = ?",
@@ -102,10 +102,10 @@ async function deleteModule(moduleId) {
     return result.affectedRows;
 }
 
-// Main function
+
 async function main() {
     try {
-        // Check database connection
+        
         await db.query("SELECT 1");
 
         console.log("MySQL Connected Successfully!");
