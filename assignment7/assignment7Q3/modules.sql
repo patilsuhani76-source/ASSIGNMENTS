@@ -14,13 +14,13 @@ CREATE TABLE IF NOT EXISTS modules (
         REFERENCES courses(course_id)
 );
 
--- Check table structure
+
 DESCRIBE modules;
 
--- Display all modules
+
 SELECT * FROM modules;
 
--- Insert sample modules
+
 INSERT INTO modules
 (course_id, module_name, description, planned_hours)
 VALUES
