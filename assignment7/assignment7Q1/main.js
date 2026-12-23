@@ -4,7 +4,7 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-// Connect Node.js with MySQL database
+
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT || 3306,
@@ -15,7 +15,7 @@ const db = mysql.createPool({
     connectionLimit: 10
 });
 
-// 1. Get all users
+
 async function getAllUsers() {
     const [rows] = await db.execute(
         "SELECT * FROM users"
@@ -24,7 +24,7 @@ async function getAllUsers() {
     return rows;
 }
 
-// 2. Get user by ID
+
 async function getUserById(userId) {
     const [rows] = await db.execute(
         "SELECT * FROM users WHERE user_id = ?",
@@ -34,7 +34,7 @@ async function getUserById(userId) {
     return rows[0] || null;
 }
 
-// 3. Get user by email
+
 async function getUserByEmail(email) {
     const [rows] = await db.execute(
         "SELECT * FROM users WHERE email = ?",
@@ -44,7 +44,7 @@ async function getUserByEmail(email) {
     return rows[0] || null;
 }
 
-// 4. Create a new user
+
 async function createUser(
     name, email, password, phone, designation, role
 ) {
@@ -64,7 +64,6 @@ async function createUser(
     return result.insertId;
 }
 
-// 5. Update user details
 async function updateUser(
     userId, name, phone, designation
 ) {
@@ -84,7 +83,6 @@ async function updateUser(
     return result.affectedRows;
 }
 
-// 6. Update user status
 async function updateUserStatus(userId, status) {
     const [result] = await db.execute(
         "UPDATE users SET status = ? WHERE user_id = ?",
@@ -94,7 +92,6 @@ async function updateUserStatus(userId, status) {
     return result.affectedRows;
 }
 
-// 7. Delete user
 async function deleteUser(userId) {
     const [result] = await db.execute(
         "DELETE FROM users WHERE user_id = ?",
@@ -104,10 +101,10 @@ async function deleteUser(userId) {
     return result.affectedRows;
 }
 
-// Main function
+
 async function main() {
     try {
-        // Check database connection
+        
         await db.query("SELECT 1");
 
         console.log("MySQL Connected Successfully!");
