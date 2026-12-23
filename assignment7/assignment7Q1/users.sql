@@ -14,13 +14,13 @@ CREATE TABLE IF NOT EXISTS users (
     status ENUM('Active', 'Inactive') DEFAULT 'Active'
 );
 
--- Check table structure
+
 DESCRIBE users;
 
--- Display all users
+
 SELECT * FROM users;
 
--- Insert sample users
+
 INSERT INTO users
 (name, email, password, phone, designation, role)
 VALUES
