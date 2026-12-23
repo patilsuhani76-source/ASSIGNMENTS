@@ -4,7 +4,6 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-// Connect Node.js with MySQL database
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT || 3306,
@@ -15,7 +14,6 @@ const db = mysql.createPool({
     connectionLimit: 10
 });
 
-// 1. Get all courses
 async function getAllCourses() {
     const [rows] = await db.execute(
         "SELECT * FROM courses"
@@ -23,7 +21,6 @@ async function getAllCourses() {
     return rows;
 }
 
-// 2. Get one course using course_id
 async function getCourseById(courseId) {
     const [rows] = await db.execute(
         "SELECT * FROM courses WHERE course_id = ?",
@@ -32,7 +29,6 @@ async function getCourseById(courseId) {
     return rows[0] || null;
 }
 
-// 3. Insert a new course
 async function createCourse(
     courseName,
     description,
@@ -56,7 +52,6 @@ async function createCourse(
     return result.insertId;
 }
 
-// 4. Update course details
 async function updateCourse(
     courseId,
     courseName,
@@ -85,7 +80,6 @@ async function updateCourse(
     return result.affectedRows;
 }
 
-// 5. Update course status
 async function updateCourseStatus(courseId, status) {
     const [result] = await db.execute(
         "UPDATE courses SET status = ? WHERE course_id = ?",
@@ -95,7 +89,6 @@ async function updateCourseStatus(courseId, status) {
     return result.affectedRows;
 }
 
-// 6. Delete a course
 async function deleteCourse(courseId) {
     const [result] = await db.execute(
         "DELETE FROM courses WHERE course_id = ?",
@@ -105,7 +98,6 @@ async function deleteCourse(courseId) {
     return result.affectedRows;
 }
 
-// 7. Get courses by status
 async function getCoursesByStatus(status) {
     const [rows] = await db.execute(
         "SELECT * FROM courses WHERE status = ?",
@@ -115,10 +107,9 @@ async function getCoursesByStatus(status) {
     return rows;
 }
 
-// Main function
 async function main() {
     try {
-        // Check database connection
+        
         await db.query("SELECT 1");
         console.log("MySQL Connected Successfully!");
 
