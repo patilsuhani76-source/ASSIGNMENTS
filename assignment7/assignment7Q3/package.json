@@ -1,0 +1,14 @@
+
+{
+  "name": "modules-management",
+  "version": "1.0.0",
+  "description": "Modules Management using Node.js and MySQL",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.14.0"
+  }
+}
